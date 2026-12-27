@@ -1,0 +1,24 @@
+{
+  "name": "台灣夜市彈珠王：懷舊木台 × 霓虹街機",
+  "short_name": "夜市彈珠王",
+  "description": "真實防穿牆剛體物理彈珠台：一鍵切換「古早味台灣夜市打彈珠台（亮燈倍數連莊換獎品）」與「台北不夜城霓虹街機雙撥片彈珠台（三球狂熱大爆發）」！",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#110d1b",
+  "theme_color": "#1c1429",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

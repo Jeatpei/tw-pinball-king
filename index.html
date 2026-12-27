@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>台灣夜市彈珠王：懷舊木台 × 霓虹街機</title>
+  <meta name="description" content="真實防穿牆剛體物理彈珠台：懷舊台灣夜市古早味打彈珠（亮燈倍數連莊換獎品）× 台北不夜城霓虹街機雙撥片彈珠台（三球狂熱大爆發）！" />
+  <meta name="theme-color" content="#1c1429" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="cabinet-layout">
+    <!-- Top Compact Header (Mobile & Desktop) -->
+    <header class="top-bar">
+      <div class="brand-row">
+        <img class="brand-icon" src="./assets/icon-192.png" alt="夜市彈珠王圖示" />
+        <div>
+          <h1>台灣夜市彈珠王</h1>
+          <p class="brand-sub">懷舊木頭打彈珠 × 台北不夜城霓虹街機</p>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="切換彈珠桌台">
+        <button id="tab-nm" class="mode-tab active" data-mode="nightmarket" type="button">🪵 夜市木台</button>
+        <button id="tab-arc" class="mode-tab" data-mode="arcade" type="button">🌃 霓虹街機</button>
+      </div>
+
+      <div class="top-tools">
+        <button id="btn-prizes" class="btn btn-gold btn-sm" type="button">🎁 獎品櫃 (<span id="prize-count">0/12</span>)</button>
+        <button id="btn-mute" class="btn btn-sm" type="button" title="音效開關">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Play Area: Pinball Board + Side/Bottom Console -->
+    <main class="play-area">
+      <!-- Live Board Stage -->
+      <section class="board-wrap">
+        <div id="live-banner" class="live-banner">🪵 按住「蓄力發射」或拖曳右方拉桿，瞄準亮燈倍數槽！</div>
+        <div class="canvas-frame">
+          <canvas id="pinball-canvas" aria-label="台灣夜市彈珠台遊戲舞台"></canvas>
+        </div>
+      </section>
+
+      <!-- Side Console (Desktop) / Bottom Thumb Controls (Mobile) -->
+      <aside class="console-panel">
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="nm-stats">
+          <div class="stat-card">
+            <div class="s-lbl">🔮 我的彈珠</div>
+            <div class="s-val" id="val-marbles">30</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-lbl">🎟️ 夜市獎品券</div>
+            <div class="s-val gold" id="val-tickets">25</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-lbl">🔥 連莊 Combo</div>
+            <div class="s-val rose" id="val-streak">0</div>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="arc-stats" hidden>
+          <div class="stat-card">
+            <div class="s-lbl">🏆 本局分數</div>
+            <div class="s-val sky" id="val-score">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-lbl">⚪ 剩餘鋼珠</div>
+            <div class="s-val" id="val-balls">3</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-lbl">👑 最高紀錄</div>
+            <div class="s-val gold" id="val-best">0</div>
+          </div>
+        </div>
+
+        <!-- Night Market Controls -->
+        <div id="nm-controls" class="ctrl-section">
+          <div class="bet-row">
+            <span class="ctrl-label">押注彈珠：</span>
+            <div class="bet-pills" id="bet-pills">
+              <button class="bet-btn active" data-bet="1" type="button">1 顆</button>
+              <button class="bet-btn" data-bet="2" type="button">2 顆</button>
+              <button class="bet-btn" data-bet="3" type="button">3 顆（4燈！）</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-nm-launch" class="btn-big btn-launch" type="button">
+              🎯 按住蓄力發射
+              <small>放開射出（或空白鍵）</small>
+            </button>
+            <button id="btn-burst5" class="btn-big btn-burst" type="button">
+              ⚡ 五連發！
+              <small>爽快爆射</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arcade Dual-Flipper Controls -->
+        <div id="arc-controls" class="ctrl-section" hidden>
+          <div class="flipper-row">
+            <button id="btn-flip-left" class="btn-flip btn-flip-l" type="button">
+              ◀ 左撥片
+              <small>Z / ←</small>
+            </button>
+            <button id="btn-arc-launch" class="btn-flip btn-flip-mid" type="button">
+              🚀 發射
+              <small>空白鍵</small>
+            </button>
+            <button id="btn-flip-right" class="btn-flip btn-flip-r" type="button">
+              右撥片 ▶
+              <small>/ 或 →</small>
+            </button>
+          </div>
+
+          <div class="arc-extra-row">
+            <button id="btn-nudge" class="btn btn-sm" type="button">📳 輕搖防卡球 (Shift)</button>
+            <button id="btn-arc-restart" class="btn btn-gold btn-sm" type="button">🔄 再玩一局</button>
+          </div>
+        </div>
+
+        <!-- Compact Quick Tips (Desktop) -->
+        <div class="tips-box">
+          <strong>💡 玩法密技</strong>
+          <p id="tips-text">🪵 <b>夜市木台</b>：按住「蓄力發射」控制力道，打進亮燈槽就能吐珠翻倍＋拿獎品券！按「⚡ 五連發」一次狂射 5 顆超解壓；每 400 街機分也會送獎品券，快去「🎁 獎品櫃」兌換彈珠汽水、大香腸跟懷舊紅白機！</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Night Market Prize Cabinet & Marble Skins Modal -->
+  <div id="prize-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="prize-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="prize-title">🎁 台灣夜市獎品櫃＆彈珠皮膚</h2>
+          <div class="modal-sub">目前持有：🎟️ <strong id="modal-tickets">25</strong> 獎品券 ｜ 🔮 <strong id="modal-marbles">30</strong> 彈珠</div>
+        </div>
+        <button id="btn-close-prizes" class="btn btn-sm" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-ptab="prizes" type="button">🧸 懷舊夜市獎品 (12款)</button>
+        <button class="modal-tab" data-ptab="skins" type="button">🔮 彈珠外觀皮膚 (4款)</button>
+      </div>
+
+      <div id="ptab-prizes" class="card-grid"></div>
+      <div id="ptab-skins" class="card-grid" hidden></div>
+
+      <div class="modal-footer">
+        <button id="btn-free-refill" class="btn btn-gold btn-sm" type="button">🎁 彈珠不足免費補 25 顆</button>
+        <span class="modal-stats-note" id="modal-stats-note">累計發射 0 球・中獎 0 次・最高連莊 0</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
