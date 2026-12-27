@@ -372,6 +372,146 @@ body.mode-arcade .canvas-frame {
   flex-wrap: wrap;
 }
 
+/* Main-Screen Trophy Showcase Shelf */
+.trophy-shelf-box {
+  background: rgba(12, 9, 24, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.trophy-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+
+.trophy-shelf-head small {
+  font-size: 0.66rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.trophy-shelf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shelf-empty {
+  font-size: 0.72rem;
+  color: var(--muted);
+  opacity: 0.82;
+}
+
+.trophy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(44, 34, 68, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 4px 8px;
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.trophy-chip:hover {
+  transform: translateY(-1px);
+  border-color: #fbbf24;
+}
+
+.trophy-chip.is-mascot {
+  background: rgba(251, 191, 36, 0.24);
+  border-color: #fbbf24;
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+}
+
+/* Prize Unbox & Interact Spotlight Modal */
+.unbox-card {
+  max-width: 440px;
+  border-color: rgba(253, 224, 71, 0.65);
+}
+
+.unbox-hero {
+  text-align: center;
+  padding: 8px 4px 4px;
+}
+
+.unbox-stage {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 12px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 35% 30%, rgba(253, 224, 71, 0.35), rgba(38, 24, 56, 0.95));
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 36px rgba(251, 191, 36, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 58px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.unbox-stage.bounce {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+.unbox-rarity {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+
+.unbox-name {
+  margin: 4px 0 6px;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.unbox-desc {
+  margin: 0 auto;
+  max-width: 360px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.unbox-interact-msg {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.unbox-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
 .tips-box {
   margin-top: auto;
   background: rgba(12, 9, 24, 0.65);
@@ -468,7 +608,7 @@ body.mode-arcade .canvas-frame {
 .pc-ico { font-size: 1.7rem; line-height: 1; }
 .pc-name { font-size: 0.88rem; font-weight: 800; }
 .pc-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.4; margin: 0; }
-.pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 
 .modal-footer {
   display: flex;
@@ -504,7 +644,7 @@ body.mode-arcade .canvas-frame {
   .play-area {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 6px;
+    gap: 5px;
   }
 
   .live-banner {
@@ -513,18 +653,39 @@ body.mode-arcade .canvas-frame {
   }
 
   .console-panel {
-    padding: 7px 8px;
-    gap: 6px;
+    padding: 6px 8px;
+    gap: 5px;
     border-radius: 14px;
     overflow: visible;
   }
 
   .stat-card { padding: 4px 4px; }
   .s-lbl { font-size: 0.64rem; }
-  .s-val { font-size: 0.96rem; }
+  .s-val { font-size: 0.94rem; }
 
-  .btn-big { padding: 9px 6px; font-size: 0.84rem; }
-  .btn-flip { padding: 11px 4px; font-size: 0.84rem; }
+  .trophy-shelf-box {
+    padding: 4px 7px;
+  }
+
+  .trophy-shelf-head {
+    margin-bottom: 3px;
+    font-size: 0.68rem;
+  }
+
+  .trophy-shelf {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .trophy-chip {
+    flex: 0 0 auto;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+
+  .btn-big { padding: 8px 6px; font-size: 0.82rem; }
+  .btn-flip { padding: 10px 4px; font-size: 0.82rem; }
 
   .tips-box { display: none; }
 

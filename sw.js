@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tw-pinball-king-v1';
+const CACHE_NAME = 'tw-pinball-king-v2';
 const ASSETS = [
   './',
   './index.html',

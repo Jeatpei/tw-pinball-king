@@ -1,6 +1,7 @@
 // js/renderer.js — 60fps 懷舊夜市木台 × 台北不夜城霓虹街機雙風格渲染引擎
 
 import { BOARD_W, BOARD_H } from './tables.js';
+import { PRIZE_MAP } from './store.js';
 
 export class PinballRenderer {
   constructor(canvas, engine, store) {
@@ -40,6 +41,9 @@ export class PinballRenderer {
     } else {
       this._renderArcadeBoard(ctx, e);
     }
+
+    // Proudly display redeemed Lucky Prize Mascot in top-left corner of cabinet!
+    this._renderCabinetMascot(ctx);
 
     // Draw Spring Plunger in right shooter lane (shared!)
     this._renderPlunger(ctx, e);
@@ -345,6 +349,43 @@ export class PinballRenderer {
 
     ctx.fillStyle = '#fde047';
     ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  _renderCabinetMascot(ctx) {
+    const mascotId = this.store.data.mascot;
+    if (!mascotId || !this.store.data.prizes[mascotId]) return;
+    const prize = PRIZE_MAP[mascotId];
+    if (!prize) return;
+
+    const mx = 42;
+    const my = 42;
+    const bob = Math.sin(this.time * 2.6) * 2.5;
+
+    ctx.save();
+    // Warm golden spotlight aura
+    const aura = ctx.createRadialGradient(mx, my + bob, 6, mx, my + bob, 32);
+    aura.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+    aura.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.arc(mx, my + bob, 32, 0, Math.PI * 2); ctx.fill();
+
+    // Medallion glass pedestal
+    ctx.fillStyle = 'rgba(18, 13, 32, 0.86)';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(mx, my + bob, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Prize Emoji
+    ctx.font = '24px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(prize.emoji, mx, my + bob + 1);
+
+    // Tiny "幸運物" tag underneath
+    ctx.fillStyle = '#fde047';
+    ctx.font = '800 9px system-ui, "Noto Sans TC", sans-serif';
+    ctx.fillText('★幸運物', mx, my + bob + 28);
     ctx.restore();
   }
 

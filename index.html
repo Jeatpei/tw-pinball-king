@@ -123,10 +123,21 @@
           </div>
         </div>
 
+        <!-- Main-Screen Redeemed Trophy Shelf (Always Visible!) -->
+        <div class="trophy-shelf-box" id="trophy-shelf-box">
+          <div class="trophy-shelf-head">
+            <span>🏆 我的夜市戰利品架</span>
+            <small id="shelf-hint">點擊戰利品把玩＆擺上機台</small>
+          </div>
+          <div id="trophy-shelf" class="trophy-shelf">
+            <span class="shelf-empty">還沒換獎品喔～點右上角「🎁 獎品櫃」用獎品券兌換吧！</span>
+          </div>
+        </div>
+
         <!-- Compact Quick Tips (Desktop) -->
         <div class="tips-box">
           <strong>💡 玩法密技</strong>
-          <p id="tips-text">🪵 <b>夜市木台</b>：按住「蓄力發射」控制力道，打進亮燈槽就能吐珠翻倍＋拿獎品券！按「⚡ 五連發」一次狂射 5 顆超解壓；每 400 街機分也會送獎品券，快去「🎁 獎品櫃」兌換彈珠汽水、大香腸跟懷舊紅白機！</p>
+          <p id="tips-text">🪵 <b>夜市木台</b>：按住「蓄力發射」控制力道，打進亮燈槽就能吐珠翻倍＋拿獎品券！換到的獎品會直接擺在「🏆 我的夜市戰利品架」和彈珠台左上角陪你一起打珠！</p>
         </div>
       </aside>
     </main>
@@ -144,16 +155,39 @@
       </div>
 
       <div class="modal-tabs">
-        <button class="modal-tab active" data-ptab="prizes" type="button">🧸 懷舊夜市獎品 (12款)</button>
+        <button class="modal-tab active" data-ptab="prizes" type="button">🛒 兌換夜市獎品 (12款)</button>
+        <button class="modal-tab" data-ptab="owned" type="button">🏆 我的收藏展示櫃 (<span id="owned-tab-count">0</span>)</button>
         <button class="modal-tab" data-ptab="skins" type="button">🔮 彈珠外觀皮膚 (4款)</button>
       </div>
 
       <div id="ptab-prizes" class="card-grid"></div>
+      <div id="ptab-owned" class="card-grid" hidden></div>
       <div id="ptab-skins" class="card-grid" hidden></div>
 
       <div class="modal-footer">
         <button id="btn-free-refill" class="btn btn-gold btn-sm" type="button">🎁 彈珠不足免費補 25 顆</button>
         <span class="modal-stats-note" id="modal-stats-note">累計發射 0 球・中獎 0 次・最高連莊 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prize Unbox & Interactive Spotlight Modal -->
+  <div id="unbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="unbox-title">
+    <div class="modal-card unbox-card">
+      <div class="modal-head">
+        <h2 id="unbox-title">🎉 恭喜帶回家！</h2>
+        <button id="btn-close-unbox" class="btn btn-sm" type="button">✕ 關閉</button>
+      </div>
+      <div class="unbox-hero">
+        <div id="unbox-stage" class="unbox-stage">🍾</div>
+        <div id="unbox-rarity" class="unbox-rarity">經典・已收藏 ×1</div>
+        <h3 id="unbox-name" class="unbox-name">古早味彈珠汽水</h3>
+        <p id="unbox-desc" class="unbox-desc"></p>
+        <div id="unbox-interact-msg" class="unbox-interact-msg" hidden></div>
+        <div class="unbox-actions">
+          <button id="btn-unbox-play" class="btn btn-gold" type="button">✨ 把玩互動一下！</button>
+          <button id="btn-unbox-mascot" class="btn" type="button">⭐ 擺上彈珠台當幸運物</button>
+        </div>
       </div>
     </div>
   </div>
